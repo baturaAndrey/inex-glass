@@ -131,7 +131,7 @@ test.describe("dashboard (1366)", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: "Дашборд" })).toBeVisible();
     await expect(page.getByRole("searchbox", { name: "Поиск по заявкам" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "На сайт" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "На сайт", exact: true })).toBeVisible();
     await expectSections(page);
 
     const unassigned = page.locator('a[data-attention="unassigned"]');
