@@ -32,6 +32,7 @@ export const SEGMENT_LABELS: Readonly<Record<string, SegmentLabel>> = {
   tripleks: { label: "Триплекс", hasPage: true },
   furnitura: { label: "Зажимной профиль и спайдеры", hasPage: true },
   "steklyannye-peregorodki": { label: "Стеклянные перегородки", hasPage: true },
+  "santehnicheskie-peregorodki": { label: "Сантехнические перегородки из HPL", hasPage: true },
   "dushevye-peregorodki": { label: "Душевые перегородки", hasPage: true },
   "steklyannye-ograzhdeniya": { label: "Ограждения и перила", hasPage: true },
   "steklyannye-kozyrki": { label: "Стеклянные козырьки", hasPage: true },

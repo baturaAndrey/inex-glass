@@ -91,6 +91,7 @@ describe("buildBreadcrumbs", () => {
     const roots: Record<string, string> = {
       "/furnitura/": "Зажимной профиль и спайдеры",
       "/steklyannye-peregorodki/": "Стеклянные перегородки",
+      "/santehnicheskie-peregorodki/": "Сантехнические перегородки из HPL",
       "/dushevye-peregorodki/": "Душевые перегородки",
       "/steklyannye-ograzhdeniya/": "Ограждения и перила",
       "/steklyannye-kozyrki/": "Стеклянные козырьки",
@@ -103,6 +104,16 @@ describe("buildBreadcrumbs", () => {
     for (const [path, label] of Object.entries(roots)) {
       expect(buildBreadcrumbs(path)).toEqual([{ label: "Главная", href: "/" }, { label }]);
     }
+  });
+
+  it("the shower page of the HPL section links to the section", () => {
+    expect(
+      buildBreadcrumbs("/santehnicheskie-peregorodki/dushevye/", { lastLabel: "Душевые" })
+    ).toEqual([
+      { label: "Главная", href: "/" },
+      { label: "Сантехнические перегородки из HPL", href: "/santehnicheskie-peregorodki/" },
+      { label: "Душевые" },
+    ]);
   });
 
   it("custom labels by segment or by full path", () => {

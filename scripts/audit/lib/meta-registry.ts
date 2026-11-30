@@ -8,13 +8,17 @@
  *   first one wins, the second is kept in `secondDescription` for the report;
  * - `\|` inside a cell (brand separator «\| Inex Glass») is a literal `|`;
  * - `/zakalennoe-steklo/{N}-mm/` expands to the 8 thicknesses; the «(без цены)» row is the title
- *   variant for 15/19 mm and for stale prices (`priceState !== 'price'`).
+ *   variant for 15/19 mm and for stale prices (`priceState !== 'price'`);
+ * - HPL pages: `{цена_hpl}` in the description is the price of the `snippets` global; without it
+ *   the sentence with the token is dropped, as on the page.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { formatNumber, formatPrice } from "@/lib/domain/format";
 import { getPrice, priceState } from "@/lib/domain/prices";
 import type { PricesInput } from "@/lib/domain/prices";
+import { dropPriceSentences, withPrice } from "@/lib/santeh/price";
+import type { SantehPrice } from "@/lib/santeh/price";
 
 export const META_FILE = path.join("docs", "inex", "17-meta.md");
 
@@ -61,6 +65,9 @@ export interface RegistryEntry {
   /** Thickness pages: which title variant applies and why. */
   thickness?: { n: number; priceState: "price" | "calc"; price: number | null };
 }
+
+/** Prices of the HPL pages by path. */
+export type SantehPrices = Readonly<Record<string, SantehPrice | null>>;
 
 export interface MetaRegistry {
   rows: MetaRow[];
@@ -118,18 +125,18 @@ export function parseMetaRows(markdown: string): MetaRow[] {
 
 /**
  * «закаленное стекло 1374/416», «"закаленное стекло 10 мм цена за м2" 47/20», «гнутое стекло»,
- * «— (бренд)» → query or `null` (no main query).
+ * «— (бренд)» → query or `null` (no main query). «198/—»: no data for the three districts.
  */
 export function parseQueryCell(cell: string): MetaQuery | null {
   const value = cell.trim();
   if (!value || value.startsWith("—") || value.startsWith("-")) return null;
-  const freq = /\s(\d+)\s*\/\s*(\d+)\s*$/.exec(value);
+  const freq = /\s(\d+)\s*\/\s*(\d+|—)\s*$/.exec(value);
   const text = (freq ? value.slice(0, freq.index) : value).replace(/[«»"]/g, "").trim();
   if (!text) return null;
   return {
     text,
     freqRu: freq ? Number(freq[1]) : null,
-    freq3: freq ? Number(freq[2]) : null,
+    freq3: freq && freq[2] !== "—" ? Number(freq[2]) : null,
   };
 }
 
@@ -143,7 +150,12 @@ function fill(template: string, values: Record<string, string>): string {
 }
 
 /** Expands the thickness template rows; other rows map 1:1. */
-export function expandRegistry(rows: readonly MetaRow[], prices: PricesInput, now = new Date()) {
+export function expandRegistry(
+  rows: readonly MetaRow[],
+  prices: PricesInput,
+  now = new Date(),
+  santehPrices: SantehPrices = {}
+) {
   const entries: RegistryEntry[] = [];
   const priceRow = rows.find((r) => r.url === THICKNESS_TEMPLATE_URL && !r.noPriceVariant);
   const noPriceRow = rows.find((r) => r.url === THICKNESS_TEMPLATE_URL && r.noPriceVariant);
@@ -154,7 +166,9 @@ export function expandRegistry(rows: readonly MetaRow[], prices: PricesInput, no
         url: row.url,
         h1: row.h1,
         title: row.title,
-        description: row.description,
+        description:
+          withPrice(row.description, santehPrices[row.url] ?? null) ??
+          dropPriceSentences(row.description),
         secondDescription: row.secondDescription,
         query: parseQueryCell(row.queryCell),
         line: row.line,
@@ -193,9 +207,14 @@ export function expandRegistry(rows: readonly MetaRow[], prices: PricesInput, no
   return entries;
 }
 
-export function loadMetaRegistry(prices: PricesInput, now = new Date(), file = META_FILE) {
+export function loadMetaRegistry(
+  prices: PricesInput,
+  now = new Date(),
+  file = META_FILE,
+  santehPrices: SantehPrices = {}
+) {
   const rows = parseMetaRows(readFileSync(file, "utf8"));
-  return { rows, entries: expandRegistry(rows, prices, now) } satisfies MetaRegistry;
+  return { rows, entries: expandRegistry(rows, prices, now, santehPrices) } satisfies MetaRegistry;
 }
 
 /**

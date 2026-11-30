@@ -35,7 +35,7 @@ function DrawingFields({
       variant={variant}
       onClose={onClose}
       submitLabel={paramText(params, "submitLabel") ?? FORM_TEXTS.submit[mode]}
-      note={FORM_TEXTS.kpNote}
+      note={paramText(params, "kpNote") ?? FORM_TEXTS.kpNote}
     >
       <TextField
         form={form}
@@ -84,7 +84,11 @@ function DrawingFields({
           />
         </>
       ) : null}
-      <TextareaField form={form} name="comment" label={labels.comment} />
+      <TextareaField
+        form={form}
+        name="comment"
+        label={paramText(params, "commentLabel") ?? labels.comment}
+      />
     </LeadFormShell>
   );
 }

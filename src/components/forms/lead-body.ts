@@ -66,6 +66,8 @@ const UI_PARAM_KEYS: ReadonlySet<string> = new Set([
   "submitLabel",
   "fileLabel",
   "sourceLabel",
+  "commentLabel",
+  "kpNote",
 ]);
 
 export type LeadParams = Record<string, string | number | boolean>;

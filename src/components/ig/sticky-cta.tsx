@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Calculator } from "lucide-react";
-import { quizHref } from "@/components/layout/calc-link";
+import { CalcAnchor, calcHref } from "@/components/layout/calc-link";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
@@ -18,8 +17,8 @@ export interface StickyCtaProps {
 }
 
 /**
- * Phone-only (≤599 px) fixed «Рассчитать стоимость» bar. Links to the quiz with the current
- * page as `src` (`quizHref`: one rule with the header CTA, secret paths are masked). While
+ * Phone-only (≤599 px) fixed «Рассчитать стоимость» bar. Same target as the
+ * header CTA (`calcHref`): the quiz with the current page as `src`, or the form of the page. While
  * visible it publishes its height as `--ig-sticky-h` on `<html>`; the variable is removed when the bar is hidden (desktop, excluded paths) or unmounted.
  */
 export function StickyCta({ className }: StickyCtaProps) {
@@ -56,7 +55,7 @@ export function StickyCta({ className }: StickyCtaProps) {
       className={cn("ig-sticky-cta fixed inset-x-0 bottom-0 z-30 hidden max-sm:block", className)}
     >
       <Button asChild variant="primary" block leftIcon={<Calculator aria-hidden="true" />}>
-        <Link href={quizHref(pathname)}>Рассчитать стоимость</Link>
+        <CalcAnchor href={calcHref(pathname)}>Рассчитать стоимость</CalcAnchor>
       </Button>
     </div>
   );

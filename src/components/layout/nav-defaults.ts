@@ -8,6 +8,7 @@
  * teksty/01-glavnaya.md («Подвал (ссылка-мост)»).
  */
 
+import { SANTEH_NAV_LABEL, SANTEH_PATH } from "@/lib/santeh/contract";
 import { isRouterHref, MY_CALC_URL, ORDER_PATH_PREFIX, QUIZ_PATH, SEARCH_PATH } from "./nav-paths";
 
 /* ------------------------------------------------------------------------------------------ */
@@ -154,6 +155,7 @@ export const URLS = {
   processingPrint: "/obrabotka-stekla/pechat/",
   processingFilms: "/obrabotka-stekla/plenki/",
   partitions: "/steklyannye-peregorodki/",
+  santeh: SANTEH_PATH,
   railings: "/steklyannye-ograzhdeniya/",
   canopies: "/steklyannye-kozyrki/",
   showers: "/dushevye-peregorodki/",
@@ -232,6 +234,7 @@ const CATALOG_MENU: MegaMenuData = {
       title: "Конструкции",
       links: [
         megaLink("Стеклянные перегородки", URLS.partitions),
+        megaLink(SANTEH_NAV_LABEL, URLS.santeh),
         megaLink("Ограждения и перила", URLS.railings),
         megaLink("Козырьки", URLS.canopies),
         megaLink("Душевые перегородки для проектов", URLS.showers),
@@ -363,6 +366,7 @@ export const DEFAULT_FOOTER_NAV: FooterNavData = {
         link("Закалённое стекло", URLS.tempered),
         link("Триплекс", URLS.triplex),
         link("Стеклянные перегородки", URLS.partitions),
+        link(SANTEH_NAV_LABEL, URLS.santeh),
         link("Ограждения и перила", URLS.railings),
         link("Козырьки", URLS.canopies),
         link("Остекление зданий", URLS.glazing),

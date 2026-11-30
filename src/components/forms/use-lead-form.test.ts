@@ -181,6 +181,18 @@ describe("helpers", () => {
     ).toEqual({ vid: "matte", n: 4, ok: true, source: "s" });
   });
 
+  it.each(["drawing", "full"] as const)("«%s»: UI texts never reach body.params", (formKey) => {
+    const params = {
+      label: "HPL: рассчитать",
+      commentLabel: "Число кабин, город, пожелания",
+      kpNote: "КП за 2–3 рабочих дня.",
+    };
+    const meta = { ...META, source: "/santehnicheskie-peregorodki/" };
+    expect(buildLeadBody(formKey, valuesFor(formKey), params, meta).params).toEqual({
+      source: "/santehnicheskie-peregorodki/",
+    });
+  });
+
   it("maps server field errors onto the form fields", () => {
     expect(
       mapServerFieldErrors("callback", { phone: PHONE_MESSAGE, "answers.x": "?", consent: "c" })

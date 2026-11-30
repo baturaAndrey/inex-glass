@@ -14,6 +14,8 @@ import * as GlazingHub from "../_fixed/osteklenie/page";
 import * as Home from "../_fixed/page";
 import * as Design from "../_fixed/proektirovanie/page";
 import * as Production from "../_fixed/proizvodstvo/page";
+import * as SantehShower from "../_fixed/santehnicheskie-peregorodki/dushevye/page";
+import * as Santeh from "../_fixed/santehnicheskie-peregorodki/page";
 import * as Constructions from "../_fixed/steklyannye-konstrukcii/page";
 import * as Canopies from "../_fixed/steklyannye-kozyrki/page";
 import * as Railings from "../_fixed/steklyannye-ograzhdeniya/page";
@@ -72,6 +74,8 @@ const FIXED_ROUTES = {
   "/steklyannye-kozyrki/": Canopies,
   "/steklyannye-ograzhdeniya/": Railings,
   "/steklyannye-peregorodki/": Partitions,
+  "/santehnicheskie-peregorodki/": Santeh,
+  "/santehnicheskie-peregorodki/dushevye/": SantehShower,
   "/torgovye-vitriny/": ShopWindows,
   "/tripleks/": Triplex,
 } satisfies Record<FixedPath, FixedRouteModule>;

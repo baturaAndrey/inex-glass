@@ -68,6 +68,12 @@ export const PERF_ROUTES: readonly PerfRoute[] = [
     cwvGate: true,
   },
   { id: "shower", path: "/dushevye-peregorodki/", template: "Конструкция", cwvGate: false },
+  {
+    id: "santeh-hpl",
+    path: "/santehnicheskie-peregorodki/",
+    template: "Перегородки из HPL",
+    cwvGate: false,
+  },
   { id: "facades", path: "/osteklenie/fasadov/", template: "Остекление", cwvGate: false },
   { id: "how-to-order", path: "/kak-zakazat/", template: "Как заказать", cwvGate: false },
   {

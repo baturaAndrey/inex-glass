@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SANTEH_NAV_LABEL, SANTEH_PATH } from "@/lib/santeh/contract";
 import type { Contact, Navigation, Promo } from "@/payload-types";
 import {
   resolveCmsLink,
@@ -99,6 +100,18 @@ describe("toHeaderNav", () => {
       "Конструкции",
       "Остекление зданий",
     ]);
+  });
+
+  it("the default catalog and footer list the HPL partitions after the glass ones", () => {
+    const constructions = DEFAULT_HEADER_NAV.megaMenus
+      .find((menu) => menu.key === "catalog")
+      ?.columns.find((column) => column.title === "Конструкции");
+    const catalog = DEFAULT_FOOTER_NAV.columns.find((column) => column.title === "Каталог");
+    for (const links of [constructions?.links ?? [], catalog?.links ?? []]) {
+      const index = links.findIndex((item) => item.label === "Стеклянные перегородки");
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(links[index + 1]).toMatchObject({ label: SANTEH_NAV_LABEL, href: SANTEH_PATH });
+    }
   });
 
   it("keeps CMS data and clamps the laptop section count", () => {

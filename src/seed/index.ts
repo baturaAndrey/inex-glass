@@ -35,6 +35,7 @@ import { seed as seedKlientamCompany } from "./slices/klientam-company";
 import { seed as seedLegal } from "./slices/legal";
 import { seed as seedObjects } from "./slices/objects";
 import { seed as seedProcessing } from "./slices/processing";
+import { seed as seedSanteh } from "./slices/santeh";
 import { seed as seedThicknesses } from "./slices/thicknesses";
 import { seed as seedZakHub } from "./slices/zak-hub";
 import type { SeedContext } from "./context";
@@ -52,6 +53,7 @@ const SLICES: ReadonlyArray<readonly [string, SeedStep]> = [
   ["glazing-mirrors", seedGlazingMirrors],
   ["how-to-order", seedHowToOrder],
   ["engineering", seedEngineering],
+  ["santeh-hpl", seedSanteh],
   ["klientam-company", seedKlientamCompany],
   ["objects", seedObjects],
   ["blog", seedBlog],

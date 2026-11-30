@@ -16,6 +16,7 @@ import {
   SEED_PRICES_2026_10_15,
   TINT_COLORS,
 } from "@/lib/domain";
+import { SANTEH_NAV_LABEL, SANTEH_PATH } from "@/lib/santeh/contract";
 import type { Navigation } from "@/payload-types";
 import { seedDate, upsertGlobal } from "./context";
 import { markdown } from "./lexical";
@@ -417,6 +418,7 @@ const CATALOG_MENU: MegaMenu = {
       links: [
         megaLink("Стеклянные конструкции", "/steklyannye-konstrukcii/"),
         megaLink("Стеклянные перегородки", "/steklyannye-peregorodki/"),
+        megaLink(SANTEH_NAV_LABEL, SANTEH_PATH),
         megaLink("Ограждения и перила", "/steklyannye-ograzhdeniya/"),
         megaLink("Козырьки", "/steklyannye-kozyrki/"),
         megaLink("Душевые перегородки для проектов", "/dushevye-peregorodki/"),
@@ -551,6 +553,7 @@ async function seedNavigation(ctx: SeedContext): Promise<void> {
             link("Триплекс", "/tripleks/"),
             link("Стеклянные конструкции", "/steklyannye-konstrukcii/"),
             link("Стеклянные перегородки", "/steklyannye-peregorodki/"),
+            link(SANTEH_NAV_LABEL, SANTEH_PATH),
             link("Ограждения", "/steklyannye-ograzhdeniya/"),
             link("Козырьки", "/steklyannye-kozyrki/"),
             link("Остекление зданий", "/osteklenie/"),

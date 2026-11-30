@@ -20,6 +20,9 @@ import path from "node:path";
 import { formatPrice } from "@/lib/domain/format";
 import { DEFAULT_STALE_AFTER_DAYS, SEED_PRICES_2026_10_15 } from "@/lib/domain/prices";
 import type { PricesInput } from "@/lib/domain/prices";
+import { SANTEH_PATH, SANTEH_PRICE_KEYS, SANTEH_SHOWER_PATH } from "@/lib/santeh/contract";
+import { resolvePrice } from "@/lib/santeh/price";
+import type { Snippet } from "@/payload-types";
 import {
   extractFacts,
   fetchPage,
@@ -31,7 +34,7 @@ import {
 } from "./lib/html";
 import type { FetchedPage, PageFacts } from "./lib/html";
 import { loadMetaRegistry, normalizeMetaText } from "./lib/meta-registry";
-import type { MetaRegistry, RegistryEntry } from "./lib/meta-registry";
+import type { MetaRegistry, RegistryEntry, SantehPrices } from "./lib/meta-registry";
 import {
   argValue,
   countBySeverity,
@@ -179,6 +182,23 @@ async function loadPrices(baseUrl: string): Promise<{ prices: PricesInput; sourc
     // Fall through to the seed constants.
   }
   return { prices: SEED_PRICES_2026_10_15, source: "константы сида 15.10.2026 (API недоступен)" };
+}
+
+/** Prices of the HPL pages (`{цена_hpl}` in 17-meta), resolved as on the pages. */
+async function loadSantehPrices(baseUrl: string): Promise<SantehPrices> {
+  try {
+    const page = await fetchPage(`${baseUrl}/api/globals/snippets/?depth=0`);
+    if (page.status !== 200) return {};
+    const { items } = JSON.parse(page.body) as Pick<Snippet, "items">;
+    const priceOf = (key: string) => resolvePrice(items?.find((item) => item.key === key));
+    return {
+      [SANTEH_PATH]: priceOf(SANTEH_PRICE_KEYS.main),
+      [SANTEH_SHOWER_PATH]: priceOf(SANTEH_PRICE_KEYS.shower),
+    };
+  } catch {
+    // Without prices the registry expects the descriptions without the price sentence.
+    return {};
+  }
 }
 
 async function loadTeamEmpty(baseUrl: string): Promise<boolean | null> {
@@ -1181,8 +1201,9 @@ function renderReport(input: {
 async function main(): Promise<number> {
   const baseUrl = resolveBaseUrl();
   const siteUrl = new URL(argValue("site-url") ?? process.env.AUDIT_SITE_URL ?? baseUrl).origin;
-  const [{ prices, source }, teamEmpty, env] = await Promise.all([
+  const [{ prices, source }, santehPrices, teamEmpty, env] = await Promise.all([
     loadPrices(baseUrl),
+    loadSantehPrices(baseUrl),
     loadTeamEmpty(baseUrl),
     detectEnv(baseUrl),
   ]);
@@ -1196,7 +1217,7 @@ async function main(): Promise<number> {
     findings: [],
     metaDiffs: [],
   };
-  const registry = loadMetaRegistry(prices);
+  const registry = loadMetaRegistry(prices, undefined, undefined, santehPrices);
   const { urls, sitemapPaths, sitemapStatus } = await collectAuditUrls({
     baseUrl,
     registry: registry.entries,

@@ -30,6 +30,8 @@ export const FIXED_PATHS = [
   "/steklyannye-kozyrki/",
   "/steklyannye-ograzhdeniya/",
   "/steklyannye-peregorodki/",
+  "/santehnicheskie-peregorodki/",
+  "/santehnicheskie-peregorodki/dushevye/",
   "/torgovye-vitriny/",
   "/tripleks/",
 ] as const;

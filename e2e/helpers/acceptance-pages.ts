@@ -43,6 +43,7 @@ export const ACCEPTANCE_PAGES: readonly AcceptancePage[] = [
   page("glass-matovoe", "/zakalennoe-steklo/matovoe/"),
   page("holes", "/obrabotka-stekla/otverstiya-i-vyrezy/"),
   page("construction-partitions", "/steklyannye-peregorodki/"),
+  page("santeh-hpl", "/santehnicheskie-peregorodki/"),
   page("how-to-order", "/kak-zakazat/"),
   page("objects", "/obekty/"),
   page("article", "/blog/kak-vybrat-tolshchinu-stekla/"),
